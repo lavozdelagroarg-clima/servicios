@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Voz del Agro - Información que rinde</title>
+    <meta name="description" content="Servicio de clima de precisión por WhatsApp para el agro. Proyecciones a 3 días y validación en tiempo real en el lote.">
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --agro-green: #1A4D2E; 
+            --lime-green: #4CAF50; 
+            --gold: #FFB300;
+            --dark-text: #2C3E50;
+            --light-bg: #F8F9FA;
+            --white: #ffffff;
+            --danger: #d32f2f;
+        }
+        
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; color: var(--dark-text); line-height: 1.6; background-color: var(--light-bg); }
+        h1, h2, h3, h4 { font-weight: 800; line-height: 1.2; margin-top: 0; }
+        h1 { font-size: 2.8rem; margin-bottom: 0.5rem; color: var(--agro-green); }
+        h2 { font-size: 2.2rem; margin-bottom: 1.5rem; text-align: center; color: var(--agro-green); }
+        p { font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+        .text-center { text-align: center; }
+
+        /* --- BOTONES --- */
+        .btn { display: inline-block; padding: 15px 30px; background-color: var(--lime-green); color: var(--white); text-decoration: none; font-weight: bold; font-size: 1.2rem; border-radius: 50px; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; border: none; cursor: pointer; }
+        .btn:hover { background-color: var(--agro-green); transform: translateY(-2px); }
+        .btn-whatsapp { background-color: #25D366; } 
+        .btn-whatsapp:hover { background-color: #128C7E; }
+        .btn-small { padding: 10px 20px; font-size: 1rem; }
+
+        /* --- HEADER Y LOGO --- */
+        header { background: var(--white); padding: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 900; color: var(--agro-green); display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px;}
+        .logo img { height: 90px; margin-right: 20px; }
+
+        /* --- HERO SECTION --- */
+        #hero { padding: 60px 0 80px 0; background: linear-gradient(rgba(248, 249, 250, 0.94), rgba(248, 249, 250, 0.94)), url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1472&q=80'); background-size: cover; background-position: center; }
+        .hero-content { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .hero-text { flex: 1.2; }
+        .hero-image { flex: 0.8; text-align: center; } 
+        
+        .diferenciador-exclusivo { background: #e8f5e9; border: 2px solid var(--lime-green); padding: 25px; border-radius: 12px; margin-bottom: 30px; position: relative; box-shadow: 0 8px 15px rgba(76, 175, 80, 0.15); }
+        .badge-unico { position: absolute; top: -15px; left: 20px; background: var(--agro-green); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; letter-spacing: 1px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .diferenciador-exclusivo h3 { color: var(--agro-green); font-size: 1.5rem; margin-top: 5px; margin-bottom: 10px; }
+        .diferenciador-exclusivo p { margin: 0; color: #333; font-size: 1.1rem; }
+
+        .hook-box { background: var(--white); padding: 25px; border-radius: 15px; border-left: 6px solid var(--gold); box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .hook-box h3 { color: var(--danger); font-size: 1.3rem; margin-bottom: 15px; text-transform: uppercase; }
+        .hook-box p { font-size: 1.05rem; margin-bottom: 10px; color: #444; }
+        .satelite-box { background: #F4F6F8; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #009EE3; }
+
+        .phone-mockup { background: #fff; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); padding: 12px; border: 6px solid #222; max-width: 300px; margin: 0 auto; position: relative; }
+        .whatsapp-screen { background: #E5DDD5; padding: 15px; border-radius: 20px; min-height: 420px; display: flex; flex-direction: column; justify-content: flex-end;}
+        .message-sent { background: #DCF8C6; padding: 12px; border-radius: 12px; margin-bottom: 12px; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.1); align-self: flex-end; border-top-right-radius: 0; }
+        .message-received { background: #fff; padding: 12px; border-radius: 12px; margin-bottom: 12px; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.1); border-top-left-radius: 0; }
+
+        /* --- SECCIÓN DOBLE PIN --- */
+        #como-funciona { padding: 60px 0; background: #fff; border-bottom: 1px solid #eee; }
+        .grid-complemento { display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap; align-items: stretch; justify-content: center; }
+        .card-paso { flex: 1; min-width: 300px; max-width: 500px; background: var(--light-bg); padding: 30px; border-radius: 15px; border-top: 5px solid var(--agro-green); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .card-paso h3 { color: var(--agro-green); margin-bottom: 15px; font-size: 1.4rem; }
+        .vs-icon { display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--gold); font-weight: 900; }
+
+        /* --- SECCIÓN DATOS --- */
+        #precision { padding: 60px 0; background: var(--agro-green); color: var(--white); text-align: center; }
+        #precision h2 { color: var(--gold); margin-bottom: 10px;}
+        .datos-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+        .dato-item { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; min-width: 150px; }
+        .dato-item span { display: block; font-size: 2.5rem; margin-bottom: 10px; }
+
+        /* --- SECCIÓN COMPARATIVA --- */
+        #comparativa { padding: 80px 0; background: var(--white); }
+        .tabla-responsive { overflow-x: auto; margin-top: 40px; }
+        .tabla-vs { width: 100%; border-collapse: collapse; text-align: center; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); min-width: 800px; }
+        .tabla-vs th { padding: 20px; font-size: 1.1rem; color: #fff; }
+        .tabla-vs td { padding: 18px 15px; border-bottom: 1px solid #eee; font-size: 1.05rem; }
+        .col-app { background: #555; }
+        .col-hardware { background: #444; }
+        .col-voz { background: var(--lime-green); font-size: 1.25rem; }
+        .celda-voz { font-weight: bold; color: var(--agro-green); background: #E8F5E9; }
+
+        /* --- SECCIÓN PLANES --- */
+        #planes { padding: 80px 0; background: var(--light-bg); }
+        .banner-prueba {
+            background: linear-gradient(135deg, var(--agro-green) 0%, #2c5e3f 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        .banner-prueba h3 { color: var(--gold); margin-bottom: 15px; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; }
+        .banner-prueba p { font-size: 1.3rem; margin-bottom: 25px; font-weight: 400; color: #e8f5e9; }
+
+        .planes-wrapper { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+        .plan-card { background: var(--white); padding: 40px 30px; border-radius: 20px; flex: 1; min-width: 300px; max-width: 450px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.08); position: relative; display: flex; flex-direction: column; }
+        .plan-card h3 { text-align: center; }
+        .precio { text-align: center; }
+        .plan-card.destacado { border: 2px solid var(--lime-green); box-shadow: 0 15px 40px rgba(76, 175, 80, 0.2); transform: scale(1.03); }
+        .etiqueta-destacado { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--lime-green); color: white; padding: 5px 20px; border-radius: 20px; font-weight: bold; font-size: 1rem; }
+        .plan-card h3 { font-size: 2rem; color: var(--dark-text); margin-bottom: 10px; }
+        .precio { font-size: 2.8rem; font-weight: 900; color: var(--agro-green); margin-bottom: 20px; }
+        .precio span { font-size: 1.1rem; color: #666; font-weight: normal; }
+        .plan-features { list-style: none; padding: 0; margin: 0 0 30px 0; flex-grow: 1; }
+        .plan-features li { margin-bottom: 15px; padding-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; font-size: 1.05rem; }
+        .aviso-lotes { font-size: 1rem; color: #1A4D2E; padding: 15px; border-radius: 8px; margin-top: auto; margin-bottom: 25px; font-weight: normal; background: #e0f2f1; }
+
+        /* --- SECCIÓN BENEFICIOS --- */
+        #beneficios { padding: 60px 0; background: var(--agro-green); color: var(--white); text-align: center; }
+        #beneficios h2 { color: var(--gold); margin-bottom: 20px; }
+        .beneficios-caja { background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; max-width: 800px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .beneficios-caja p { font-size: 1.15rem; margin-bottom: 15px; line-height: 1.6; }
+
+        footer { background: #222; color: #aaa; padding: 30px 0; text-align: center; font-size: 0.9rem; }
+
+        @media (max-width: 768px) { 
+            .hero-content { flex-direction: column; }
+            h1 { font-size: 2.2rem; }
+            .plan-card.destacado { transform: scale(1); }
+            .logo img { height: 70px; }
+            .logo { font-size: 1.4rem; }
+            .vs-icon { margin: 10px 0; rotate: 90deg; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://i.ibb.co/jP0s8TrQ/logo-la-voz-del-agro.png" alt="Logo La Voz del Agro"> 
+                LA VOZ DEL AGRO
+            </div>
+            <a href="#planes" class="btn btn-whatsapp btn-small">Ver Planes 👇</a>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>El Semáforo Climático para tu Campo 🚜🌤️</h1>
+                
+                <div class="diferenciador-exclusivo">
+                    <span class="badge-unico">⭐ PRECISIÓN TOTAL</span>
+                    <h3>El clima EXACTO de tu lote, no del pueblo vecino.</h3>
+                    <p>Olvidate de los reportes generales de ciudad. Nuestro diferencial absoluto es que te brindamos el agroclima de tu ubicación específica. <strong>Mandás el Pin de Ubicación por WhatsApp y recibís la data validada de ese metro cuadrado.</strong></p>
+                </div>
+                
+                <div class="hook-box">
+                    <h3>❌ Otros servicios te dan el clima del pueblo y te dejan a ciegas en el lote.</h3>
+                    <p>Saber qué va a pasar en la ciudad no te salva si las ráfagas en tu lote cambian justo antes de abrir los picos. Nosotros tomamos tus coordenadas exactas.</p>
+                    
+                    <div class="satelite-box">
+                        <p style="margin: 0; font-size: 1.05rem; color: #333;">🛰️ <strong>Al enviarnos tu Pin de Ubicación, nuestro sistema activa una red de modelos europeos y americanos que procesan datos satelitales en tiempo real para darte la precisión exacta en tu lote.</strong></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="phone-mockup">
+                    <div class="whatsapp-screen">
+                        <div class="message-sent">📍 <i>Ubicación compartida (Lote Sur)</i></div>
+                        <div class="message-received">
+                            <strong>La Voz del Agro 🚦:</strong><br>
+                            Ubicación recibida. Generando reporte de precisión para tus coordenadas exactas...<br><br>
+                            <span style="color:var(--agro-green); font-weight:bold;">▶️ •••••••• 0:22s 🎙️</span>
+                        </div>
+                        <div class="message-received" style="padding: 0; border: none;">
+                            <img src="https://i.ibb.co/1JwNYZZQ/venta-aplicacion.jpg" style="width: 100%; border-radius: 12px;" alt="Infografía de aplicación">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="como-funciona">
+        <div class="container">
+            <h2>El Doble Chequeo con Pin de Ubicación 🤝</h2>
+            <p class="text-center">En ambos reportes usamos tu <strong>Pin de WhatsApp</strong> para garantizar que la información sea de tu campo y no de la ciudad.</p>
+            
+            <div class="grid-complemento">
+                <div class="card-paso">
+                    <h3>📅 Pin Ubicación: Proyección</h3>
+                    <p>Mandás el pin para conocer qué viene en tu lote los próximos 3 días. Te sirve para organizar el equipo y planificar la logística semanal con datos reales de tu zona de trabajo.</p>
+                </div>
+
+                <div class="vs-icon"> + </div>
+
+                <div class="card-paso">
+                    <h3>📍 Pin Ubicación: Tiempo Real</h3>
+                    <p>Mandás el pin el día de la labor para confirmar qué hacer hoy. Recibís el reporte exacto cada 3 horas para validar o modificar tu labor en el acto. 🛑🟢</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="precision">
+        <div class="container">
+            <h2>Datos que ahorran dinero 📊</h2>
+            <p>Monitoreamos todas las variables clave en tu coordenada exacta:</p>
+            <div class="datos-grid">
+                <div class="dato-item"><span>🌡️</span><strong>Temperatura</strong></div>
+                <div class="dato-item"><span>💧</span><strong>Humedad</strong></div>
+                <div class="dato-item"><span>💨</span><strong>Ráfagas</strong></div>
+                <div class="dato-item"><span>🔥</span><strong>Delta T</strong></div>
+                <div class="dato-item" style="background: var(--gold); color: #222;"><span>⏱️</span><strong>Ventanas de Aplicación</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comparativa">
+        <div class="container">
+            <h2 style="color: var(--dark-text);">Por qué somos la mejor decisión 🚜</h2>
+            <p class="text-center">Mirá por qué el Pin de Ubicación cambia las reglas del juego:</p>
+            
+            <div class="tabla-responsive">
+                <table class="tabla-vs">
+                    <thead>
+                        <tr>
+                            <th style="background: var(--agro-green); text-align: left;">¿Qué buscás?</th>
+                            <th class="col-app">Apps de Ciudad</th>
+                            <th class="col-hardware">Hardware en Tractor</th>
+                            <th class="col-voz">La Voz del Agro 🚦</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: left; font-weight: bold;">Ubicación</td>
+                            <td>General (pueblo/ciudad)</td>
+                            <td>Exacta en lote</td>
+                            <td class="celda-voz">✅ Exacta por Pin de WhatsApp</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; font-weight: bold;">Instalación</td>
+                            <td>Descargar App pesada</td>
+                            <td>Agujerear cabina</td>
+                            <td class="celda-voz">✅ NINGUNA (Solo WhatsApp)</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; font-weight: bold;">Inversión</td>
+                            <td>Gratis (poco precisas)</td>
+                            <td>Miles de dólares (USD)</td>
+                            <td class="celda-voz">✅ Desde $15.000 ARS/mes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="planes">
+        <div class="container">
+            <h2>Elegí el Plan para tu Equipo 💼</h2>
+            <p class="text-center">Probá la potencia de la precisión satelital sin riesgos.</p>
+            
+            <div class="banner-prueba">
+                <h3>🔥 "PONENOS A PRUEBA EN TU LOTE: 15 DÍAS DE DATOS ILIMITADOS"</h3>
+                <p>No nos creas a nosotros, creele a tu campo. Usá <strong>pines en tiempo real</strong> y <strong>proyecciones de 3 días</strong> sin restricciones durante toda la prueba. 🎯🌤️</p>
+                <a href="https://wa.me/5492346577908?text=Hola!%20Quiero%20ponerlos%20a%20prueba%20en%20mi%20lote.%20Activar%2015%20d%C3%ADas%20ilimitados." class="btn btn-whatsapp">👉 ACTIVAR MI PRUEBA GRATUITA</a>
+            </div>
+
+            <div class="planes-wrapper">
+                
+                <div class="plan-card">
+                    <h3>Plan Súper</h3>
+                    <div class="precio">$15.000<span>/mes</span></div>
+                    
+                    <div style="background: var(--gold); color: #222; padding: 10px; border-radius: 8px; font-weight: bold; margin-bottom: 20px; font-size: 0.95rem; text-align: center;">
+                         🎁 PROBÁ GRATIS POR 15 DÍAS:<br>
+                         ¡PINES Y PROYECCIONES ILIMITADOS!
+                    </div>
+
+                    <ul class="plan-features">
+                        <li>✅ <b>Mensual:</b> 16 Pines en tiempo real y 8 Proyecciones a 3 días.</li>
+                        <li>✅ <b>Por Semana:</b> 4 Pines en tiempo real y 2 Proyecciones (Post-Prueba).</li>
+                        <li>✅ Reportes completos con Audio + Infografía.</li>
+                    </ul>
+                    
+                    <div class="aviso-lotes">🚜 <b>REGALO DE PRUEBA:</b> Durante tus primeros 15 días, usá el bot <u>todas las veces que quieras</u> en cualquier lote.</div>
+                    
+                    <a href="https://wa.me/5492346577908?text=Hola!%20Quiero%20mi%20PRUEBA%20GRATIS%20de%2015%20d%C3%ADas%20con%20Pines%20Ilimitados%20%F0%9F%9A%9C" class="btn" style="width: 100%; box-sizing: border-box; text-align: center;">🚀 EMPEZAR 15 DÍAS GRATIS</a>
+                </div>
+
+                <div class="plan-card destacado">
+                    <div class="etiqueta-destacado">EL MÁS COMPLETO ⭐️</div>
+                    <h3>Plan Premium</h3>
+                    <div class="precio">$25.000<span>/mes</span></div>
+                    
+                    <ul class="plan-features">
+                        <li>✅ <b>Mensual:</b> 24 Pines en tiempo real y 12 Proyecciones a 3 días.</li>
+                        <li>✅ <b>Por Semana:</b> 6 Pines en tiempo real y 3 Proyecciones.</li>
+                        <li>✅ Reportes completos con Audio + Infografía detallada.</li>
+                    </ul>
+                    
+                    <div class="aviso-lotes">🚜 <b>MÁXIMO RENDIMIENTO:</b> Ideal para contratistas con múltiples equipos en movimiento simultáneo.</div>
+                    
+                    <a href="https://wa.me/5492346577908?text=Hola,%20quiero%20contratar%20el%20Plan%20Premium%20de%2025.000" class="btn btn-whatsapp" style="width: 100%; box-sizing: border-box; text-align: center;">Contratar Premium</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios">
+        <div class="container">
+            <div class="beneficios-caja">
+                <h2>📲 Simple, rápido y directo en tu bolsillo</h2>
+                <p>Olvidate de descargar aplicaciones pesadas, loguearte con contraseñas que siempre te olvidás, o instalar caros monitores en el tractor. <strong>Nuestra tecnología de precisión funciona 100% a través de WhatsApp.</strong></p>
+                <p>Nos mandás el pin de ubicación de tu lote, y en instantes recibís tu <strong>semáforo en formato audio y la infografía detallada</strong> para tomar decisiones en el acto. 🎙️📊 ¡La manera más eficiente de cuidar tu rinde!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>🚦 <strong>LA VOZ DEL AGRO</strong> - Información que rinde.</p>
+            <p>WhatsApp: +54 9 2346 577908</p>
+            <p>© 2026 Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
